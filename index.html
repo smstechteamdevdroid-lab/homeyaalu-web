@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="si"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Home යාලු - හදිස්සියට අසල්වැසියෙක්</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;900&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<style>
+:root{--surface:#fff;--page:#eef3f9;--ink:#10233f;--muted:#66788f;--line:#dbe5f0;--primary:#0B5ED7;--cta:#ff6b1a;--green:#0e9f62;--soft:#eaf2ff}
+*{box-sizing:border-box} html{background:var(--page)} body{margin:0;font-family:"Noto Sans Sinhala","Nirmala UI","Segoe UI",sans-serif;color:var(--ink);background:var(--page)}
+button,input,select,textarea{font:inherit} button{cursor:pointer} a{color:inherit}
+.shell{max-width:430px;margin:0 auto;min-height:100vh;background:#fff;box-shadow:0 25px 50px rgba(0,0,0,.18);display:flex;flex-direction:column;position:relative;overflow:hidden}
+header{position:sticky;top:0;z-index:30;background:var(--primary);color:#fff;padding:16px 16px 18px}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.icon-btn{width:44px;height:44px;border:0;border-radius:16px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;font-size:22px;flex-shrink:0}
+.logo-badge{width:44px;height:44px;border-radius:16px;background:#fff;display:grid;place-items:center;font-size:24px}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:.12em;color:#dbeafe;margin:0}
+h1{font-size:22px;line-height:1.2;margin:4px 0 0;font-weight:900}
+.sub{font-size:13px;color:#dbeafe;margin:6px 0 0}
+.conn{margin-top:14px;display:flex;gap:8px;align-items:center;background:#fff3d9;color:#78350f;padding:9px 12px;border-radius:14px;font-size:12.5px;font-weight:700}
+.conn.ok{background:#ecfdf5;color:#065f46} .dot{width:10px;height:10px;border-radius:50%;background:#f59e0b;flex-shrink:0} .conn.ok .dot{background:#10b981}
+main{flex:1;padding:16px 16px 110px} .page{display:none} .page.active{display:block}
+.hero{background:var(--soft);border-radius:28px;padding:18px} .hero-tag{display:flex;gap:6px;align-items:center;color:var(--primary);font-size:12px;font-weight:900}
+.hero h2{font-size:28px;line-height:1.15;margin:8px 0} .hero h2 span{color:var(--primary)} .hero p{color:#475569;font-size:14px;line-height:1.6;margin:0}
+.search{margin-top:16px;display:flex;gap:8px;align-items:center;background:#fff;padding:12px;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.search input{border:0;outline:0;width:100%;font-size:14px;background:transparent}
+h2.sec{font-size:18px;margin:22px 0 0} .sec-sub{font-size:12px;color:var(--muted);margin:2px 0 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.catbtn{border:1px solid var(--line);background:#fff;border-radius:16px;padding:10px 6px;text-align:left;cursor:pointer} .catbtn.active{border-color:var(--primary);background:#eff6ff}
+.cat-ic{width:36px;height:36px;border-radius:12px;background:#eff6ff;display:grid;place-items:center;font-size:19px} .catbtn span.lbl{display:block;font-size:11px;font-weight:700;line-height:1.25;margin-top:8px;min-height:34px;overflow-wrap:anywhere}
+.count{font-size:12px;font-weight:700;background:#f1f5f9;padding:4px 10px;border-radius:999px}
+.pcard{border:1px solid var(--line);border-radius:24px;padding:16px;margin-top:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.phead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start} .phead b{font-size:16px} .phead .svc{color:var(--primary);font-size:14px;font-weight:700;margin-top:2px}
+.verified{background:#ecfdf5;color:#047857;font-size:11px;font-weight:900;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.meta{display:flex;flex-wrap:wrap;gap:14px;color:#475569;font-size:12px;margin-top:12px}
+.row-between{display:flex;justify-content:space-between;align-items:center;margin-top:12px} .stars{color:#f59e0b;font-weight:900}
+.btn-cta{width:100%;border:0;background:var(--cta);color:#fff;padding:13px;border-radius:16px;font-weight:900;font-size:14px;margin-top:14px;display:flex;justify-content:center;gap:8px;align-items:center;text-decoration:none}
+.btn-primary{width:100%;border:0;background:var(--primary);color:#fff;padding:13px;border-radius:16px;font-weight:900;font-size:14px}
+.btn-outline{width:100%;border:1px solid var(--primary);background:#fff;color:var(--primary);padding:12px;border-radius:16px;font-weight:900;font-size:14px}
+.call-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:var(--green);color:#fff;padding:12px;border-radius:14px;font-weight:900;font-size:14px;text-decoration:none;margin-top:10px}
+.card{border:1px solid var(--line);border-radius:28px;padding:16px;margin-top:20px} .card h3{margin:0;font-size:20px} .card .hint{color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.6}
+label{display:block;margin-top:14px} label span{font-size:12px;font-weight:700;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;outline:0;font-size:14px;box-sizing:border-box;background:#fff} input:focus,select:focus,textarea:focus{border-color:var(--primary)} textarea{resize:vertical}
+.note{font-size:11px;color:var(--muted);text-align:center;line-height:1.6;margin:10px 0 0}
+.msg{background:#ecfdf5;color:#064e3b;padding:12px 14px;border-radius:16px;font-size:14px;font-weight:600;display:none;margin-bottom:14px} .msg.show{display:flex;gap:8px}
+.empty{background:#f8fafc;border-radius:16px;padding:20px;text-align:center;color:#64748b;font-size:14px;margin-top:12px}
+.bcard{border:1px solid var(--line);border-radius:24px;padding:16px;margin-top:14px} .bcard.readonly{background:#f8fafc} .btop{display:flex;justify-content:space-between;gap:10px} .badge{background:#eff6ff;color:var(--primary);padding:6px 11px;border-radius:999px;font-size:12px;font-weight:900;white-space:nowrap}
+.timeline{border-top:1px solid var(--line);padding-top:14px;margin-top:14px} .tline{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:14px} .tline.done{font-weight:700} .tline.muted{color:#94a3b8}
+.review-box{border:1px dashed var(--line);border-radius:16px;padding:12px;margin-top:14px;background:#fffbeb} .review-box b{font-size:15px}
+.stars-btn{display:flex;gap:4px;margin:10px 0} .stars-btn button{border:0;background:transparent;font-size:26px;padding:2px;line-height:1;color:#cbd5e1} .stars-btn button.on{color:#f59e0b}
+.faq{border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px} .faq b{overflow-wrap:anywhere} .faq p{color:#475569;font-size:14px;line-height:1.6;margin:8px 0 0}
+.bluebox{background:var(--primary);color:#fff;border-radius:28px;padding:20px;margin-top:18px} .bluebox p{color:#dbeafe;font-size:14px;line-height:1.6}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;z-index:40;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-between;padding:8px 8px max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.08)}
+.navbtn{flex:1;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;font-size:11px;font-weight:700;color:#64748b} .navbtn.active{color:var(--primary)} .navbtn .dot2{width:24px;height:4px;border-radius:999px;background:var(--primary);display:none} .navbtn.active .dot2{display:block}
+.overlay{position:fixed;inset:0;background:rgba(15,35,63,.5);z-index:50;display:none} .overlay.show{display:block}
+.drawer{position:fixed;top:0;left:50%;transform:translateX(-50%) translateX(-110%);width:100%;max-width:430px;height:100%;background:#fff;z-index:60;transition:transform .28s ease;display:flex;flex-direction:column} .drawer.open{transform:translateX(-50%) translateX(0)}
+.drawer-head{background:var(--primary);color:#fff;padding:18px;display:flex;gap:12px;align-items:center} .drawer-head b{font-size:19px} .drawer-head p{margin:2px 0 0;color:#dbeafe;font-size:13px}
+.ditem{display:flex;gap:14px;align-items:center;width:100%;border:0;background:#fff;padding:16px 18px;text-align:left;font-size:15px;font-weight:700} .ditem small{display:block;color:var(--muted);font-weight:400;font-size:12px} .ditem.active{background:#eff6ff;color:var(--primary)} .dico{width:44px;height:44px;border-radius:14px;background:#f1f5f9;display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.drawer-foot{margin-top:auto;padding:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7}
+.drawer-foot b{color:var(--ink);font-size:13px} .drawer-foot a{color:var(--primary);font-weight:700;text-decoration:none}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.svc-card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:18px 10px;text-align:center;cursor:pointer} .svc-card .ic{font-size:34px;display:block} .svc-card b{font-size:14px;display:block;margin-top:10px;line-height:1.3}
+.rev-card{border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:10px} .rev-card .who{font-weight:900;font-size:14px} .rev-card p{color:#475569;font-size:13px;line-height:1.6;margin:6px 0 0}
+.modal{position:fixed;inset:0;background:rgba(15,35,63,.6);z-index:80;display:none;align-items:flex-end;justify-content:center;padding:0} .modal.show{display:flex}
+.modal-card{background:#fff;width:100%;max-width:430px;border-radius:28px 28px 0 0;padding:22px 20px 28px;max-height:92vh;overflow:auto}
+.modal-card h3{font-size:22px;margin:6px 0 0} .modal-card p{color:var(--muted);font-size:13px;line-height:1.6}
+</style></head><body>
+<div class="shell">
+<header>
+<div class="topbar">
+<button class="icon-btn" onclick="openDrawer()" aria-label="මෙනුව">☰</button>
+<div style="flex:1"><p class="eyebrow">HOME YAALU</p><h1>Home යාලු</h1><p class="sub">හදිස්සියට අසල්වැසියෙක්</p></div>
+<div class="logo-badge">🏠</div>
+</div>
+<div id="conn" class="conn"><span class="dot"></span><span id="connText">සම්බන්ධ වෙමින්...</span></div>
+</header>
+
+<div id="overlay" class="overlay" onclick="closeDrawer()"></div>
+<aside id="drawer" class="drawer">
+<div class="drawer-head"><div class="logo-badge">🏠</div><div><b>Home යාලු</b><p>හදිස්සියට අසල්වැසියෙක්</p></div><button onclick="closeDrawer()" style="margin-left:auto;background:rgba(255,255,255,.2);border:0;color:#fff;width:36px;height:36px;border-radius:12px;font-size:18px">✕</button></div>
+<div style="padding:10px 0">
+<button class="ditem" data-drawer="about" onclick="goPage('about')"><span class="dico">ℹ️</span><span>අපි ගැන<small>Home යාලු කියන්නේ මොකක්ද?</small></span></button>
+<button class="ditem" data-drawer="contact" onclick="goPage('contact')"><span class="dico">📞</span><span>අමතන්න<small>Home යාලු අමතන්න</small></span></button>
+<button class="ditem" data-drawer="help" onclick="goPage('help')"><span class="dico">🛟</span><span>උදවු<small>නිතර අහන ප්‍රශ්න</small></span></button>
+<button class="ditem" onclick="openProfilePopup(true)"><span class="dico">👤</span><span>මගේ තොරතුරු<small>නම / දුරකථන අංකය වෙනස් කරන්න - Sidebar එකෙන් පමණයි</small></span></button>
+</div>
+<div class="drawer-foot"><b>Developer</b><br>SMStechTeam<br><a href="mailto:smstechteam.devdroid@gmail.com">smstechteam.devdroid@gmail.com</a><br><span>Home යාලු • හදිස්සියට අසල්වැසියෙක්</span></div>
+</aside>
+
+<div id="profileModal" class="modal"><div class="modal-card">
+<div style="font-size:30px">👋</div><h3>ආයුබෝවන්! Home යාලු</h3><p>ඔබේ වෙන් කිරීම් පහසුවෙන් බලාගන්න, සම්පූර්ණ නම සහ Mobile Number එක මෙතැනින් Save කරන්න. මේක එක වතාවයි අහන්නේ.</p>
+<label><span>සම්පූර්ණ නම *</span><input id="profileName" placeholder="උදා: කසුන් පෙරේරා"></label>
+<label><span>Mobile Number *</span><input id="profilePhone" inputmode="tel" placeholder="07XXXXXXXX"></label>
+<button class="btn-cta" onclick="saveProfileFromPopup()">Save කරගන්න ➤</button>
+<p class="note" style="margin-top:12px">නම / අංකය වෙනස් කරන්න ඕන නම් Sidebar එකෙන් “මගේ තොරතුරු” තෝරන්න.</p>
+</div></div>
+
+<main>
+<div id="msg" class="msg">✅ <span id="msgText"></span></div>
+
+<section id="page-home" class="page active">
+<div class="hero"><div class="hero-tag">✨ හදිස්සියට අසල්වැසියෙක්</div><h2>නිවසේ වැඩක්ද?<br>උදව්වක් ඕ​නෙ නම්<br><span>අපට කියන්න.</span></h2><p>සේවාව තෝරන්න, ශිල්පියා තෝරන්න, වෙන් කිරීම තහවුරු කරන්න.</p>
+<label class="search" style="margin-top:16px"><span>🔍</span><input id="search" placeholder="සේවාව, ප්‍රදේශය හෝ ශිල්පියා හොයන්න"></label></div>
+
+<div style="display:flex;justify-content:space-between;align-items:end"><div><h2 class="sec">සේවා වර්ග</h2><p class="sec-sub">වර්ගයක් තෝරන්න</p></div><button onclick="goPage('services')" style="border:0;background:transparent;color:var(--primary);font-weight:900;font-size:13px">සියල්ල බලන්න</button></div>
+<div id="cats" class="grid4"></div>
+
+<div style="display:flex;justify-content:space-between;align-items:end;margin-top:6px"><div><p class="sec-sub">ඔබට ගැලපෙන</p><h2 class="sec" style="margin-top:0">ශිල්පීන්</h2></div><span class="count" id="pcount">0 ක්</span></div>
+<div id="providers"></div>
+
+<div class="card"><p style="margin:0;color:var(--primary);font-size:12px;font-weight:900">වෙන් කිරීම</p><h3 style="margin-top:6px">සේවාව වෙන් කරන්න</h3><p class="hint" id="selectedProviderText">පළමුව ශිල්පියෙක් තෝරන්න, නැතිනම් සේවාව පමණක් තෝරන්න.</p>
+<label><span>නම *</span><input id="cname" placeholder="ඔබේ සම්පූර්ණ නම"></label>
+<label><span>දුරකථන අංකය *</span><input id="cphone" inputmode="tel" placeholder="07XXXXXXXX"></label>
+<label><span>සේවාව</span><select id="cservice" onchange="onServiceChange()"></select></label>
+<label><span>සපයන්නා තෝරන්න</span><select id="cprovider" onchange="onProviderSelectChange()"></select></label>
+<p class="hint" style="font-size:12px">සපයන්නෙක් තේරුවොත් ඒ ශිල්පියාම ඉල්ලුම් වෙනවා. තෝරන්නේ නැත්නම් Admin ශිල්පියෙක්ව යොමු කරයි.</p>
+<label><span>දිනය *</span><input id="cdate" type="date"></label>
+<label><span>ලිපිනය *</span><textarea id="caddr" rows="2" placeholder="නිවසේ සම්පූර්ණ ලිපිනය"></textarea></label>
+<label><span>විස්තරය</span><textarea id="cnote" rows="3" placeholder="කළ යුතු වැඩය කෙටියෙන් ලියන්න"></textarea></label>
+<button class="btn-cta" onclick="book()">වෙන් කිරීම තහවුරු කරන්න ➤</button>
+<p id="bookMsg" style="font-size:13px;font-weight:700;color:#065f46"></p>
+<p class="note">වෙන් කිරීම Admin හරහා යොමු වෙනවා. තත්ත්වය “මගේ වෙන් කිරීම්” වෙතින් බලන්න.</p></div>
+
+<div style="margin-top:22px"><h2 class="sec" style="margin:0">නවතම ඇගයීම්</h2><p class="sec-sub">අපේ සේවාව ගැන අනිත් අය කියන දේ</p><div id="latestReviews"></div></div>
+
+<div class="bluebox"><div style="font-size:26px">📞</div><h3 style="margin:10px 0 0">Home යාලු අමතන්න</h3><p>හදිසි සේවාවක්ද? කෙලින්ම Adminට Call කරන්න.</p><button onclick="callAdmin()" style="width:100%;border:0;background:#fff;color:var(--primary);padding:13px;border-radius:14px;font-weight:900;margin-top:12px">📞 Home යාලු අමතන්න</button><p id="adminPhoneHint" style="font-size:12px;color:#dbeafe;text-align:center;margin:10px 0 0"></p></div>
+</section>
+
+<section id="page-services" class="page"><h2 style="font-size:24px;margin:0">සේවා</h2><p style="color:var(--muted);font-size:14px">වර්ගයක් තෝරා ශිල්පීන් බලන්න. මිල පෙන්වන්නේ නැහැ - සේවාව අනුව තහවුරු කරගන්න.</p><div id="servicesList" class="svc-grid"></div>
+<div class="card"><h3 style="font-size:18px">වෙනත් සේවාවක් ඕනද?</h3><p class="hint">ලැයිස්තුවේ නැති ඕනෑම සේවාවක් “වෙනත්” වලින් ඉල්ලන්න.</p><button class="btn-cta" onclick="requestOtherService()">✨ වෙනත් සේවාවක් ඉල්ලන්න</button></div></section>
+
+<section id="page-bookings" class="page"><h2 style="font-size:24px;margin:0">මගේ වෙන් කිරීම්</h2><p style="color:var(--muted);font-size:14px;line-height:1.6">ඇප් එක ආරම්භයේදී Register වූ දුරකථන අංකයට අදාල වෙන් කිරීම් මෙතන ස්වයංක්‍රීයව පේනවා. අංකය අතින් දාන්න / බලන්න ඔබන්න ඕන නැහැ.</p>
+<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start"><div><small style="color:var(--muted);font-weight:700">Register වූ දුරකථන අංකය</small><div id="myPhoneDisplay" style="font-size:20px;font-weight:900;margin-top:4px">-</div><div id="myNameDisplay" style="color:var(--muted);font-size:13px;margin-top:2px"></div></div><button class="btn-outline" style="width:auto;flex-shrink:0;margin-top:0;padding:10px 14px" onclick="loadMy()">↻ නැවත බලන්න</button></div><p class="hint" style="margin-top:10px">අංකය වෙනස් කරන්න ඕන නම් Sidebar එකෙන් “මගේ තොරතුරු” තෝරන්න.</p></div>
+<div id="mybookings"><div class="empty">වෙන් කිරීම් Load වෙමින්...</div></div></section>
+
+<section id="page-about" class="page"><h2 style="font-size:24px;margin:0">අපි ගැන</h2><p style="color:var(--muted);font-size:14px;line-height:1.7">Home යාලු - හදිස්සියට අසල්වැසියෙක්. ඔබේ නිවසට අවශ්‍ය සේවා එක තැනකින් ලබාගන්න හදපු සිංහල ඇප් එකක්.</p>
+<div class="card"><h3 style="font-size:18px">අපි මොකද කරන්නේ?</h3><p class="hint">ජලනල, විදුලි, AC, වඩු, තීන්ත, පිරිසිදු කිරීම වගේ ගෙදර වැඩ සඳහා තහවුරු කළ ශිල්පීන්ව Admin හරහා යොමු කරනවා.</p></div>
+<div class="card"><h3 style="font-size:18px">ඇයි Home යාලු?</h3><p class="hint">✅ තහවුරු කළ ශිල්පීන් පමණයි<br>✅ වෙන් කිරීමේ තත්ත්වය බලන්න පුළුවන්<br>✅ මගේ වෙන් කිරීම් තුලින් පමණක් යොමු කළ ශිල්පියාට Call කරන්න පුළුවන්<br>✅ සේවාව ඉවර වුණාම ඇගයීමක් දාන්න පුළුවන්</p></div>
+<div class="card"><h3 style="font-size:18px">Developer</h3><p class="hint">SMStechTeam<br><a href="mailto:smstechteam.devdroid@gmail.com" style="color:var(--primary);font-weight:700;text-decoration:none">smstechteam.devdroid@gmail.com</a></p></div></section>
+
+<section id="page-contact" class="page"><h2 style="font-size:24px;margin:0">අමතන්න</h2><p style="color:var(--muted);font-size:14px;line-height:1.6">ගැටලුවක් නම් Home යාලුට කෙලින්ම Call කරන්න.</p>
+<div class="bluebox"><div style="font-size:26px">📞</div><h3 style="margin:10px 0 0">Home යාලු අමතන්න</h3><p>වෙන් කිරීමක්, දිනයක් වෙනස් කිරීමක්, හදිසි සේවාවක් ගැන කතා කරන්න නම් Admin වෙත Call කරන්න.</p><button onclick="callAdmin()" style="width:100%;border:0;background:#fff;color:var(--primary);padding:13px;border-radius:14px;font-weight:900;margin-top:12px">📞 Home යාලු අමතන්න</button><p id="adminPhoneHint2" style="font-size:12px;color:#dbeafe;text-align:center;margin:10px 0 0"></p></div>
+<div class="card"><h3 style="font-size:18px">වෙන් කිරීමක් ගැන අහන්න</h3><p class="hint">Booking ID එක (උදා: BK-XXXXXX) සහ ඔබේ දුරකථන අංකය ලෑස්ති කරගෙන අමතන්න.</p></div></section>
+
+<section id="page-help" class="page"><h2 style="font-size:24px;margin:0">උදවු</h2><p style="color:var(--muted);font-size:14px">වෙන් කිරීමකදී ගැටලුවක්ද? පහත පියවර උත්සාහ කරන්න.</p>
+<div class="faq"><b>වෙන් කිරීමක් හොයන්නේ කොහොමද?</b><p>“මගේ වෙන් කිරීම්” පිටුවේ Save කළ අංකයට අදාල වෙන් කිරීම් ස්වයංක්‍රීයව පේනවා.</p></div>
+<div class="faq"><b>නිශ්චිත ශිල්පියෙක්වම ඉල්ලන්න පුළුවන්ද?</b><p>ඔව්. ශිල්පියාගේ නම යටතේ තියෙන “මෙම ශිල්පියා ඉල්ලන්න” බොත්තම ඔබන්න, නැත්නම් වෙන් කිරීමේ Form එකේ “සපයන්නා තෝරන්න” එකෙන් තෝරන්න.</p></div>
+<div class="faq"><b>ශිල්පියාට Call කරන්නේ කොහොමද?</b><p>ශිල්පියා යොමු කළාට පස්සේ, “මගේ වෙන් කිරීම්” තුල පමණක් Call බොත්තම පේනවා.</p></div>
+<div class="faq"><b>නම / අංකය වෙනස් කරන්නේ කොහොමද?</b><p>Sidebar එකෙන් පමණයි - Sidebar එකේ “මගේ තොරතුරු” තෝරන්න.</p></div>
+<div class="bluebox"><div style="font-size:26px">📞</div><h3 style="margin:10px 0 0">තවම උදවු ඕනද?</h3><p>Home යාලු අමතන්න - Booking ID එක ලෑස්ති කරගන්න.</p><button onclick="callAdmin()" style="width:100%;border:0;background:#fff;color:var(--primary);padding:13px;border-radius:14px;font-weight:900;margin-top:12px">📞 Home යාලු අමතන්න</button></div></section>
+</main>
+<nav>
+<button class="navbtn active" data-nav="home" onclick="goPage('home')"><span style="font-size:21px">🏠</span><span>මුල් පිටුව</span><span class="dot2"></span></button>
+<button class="navbtn" data-nav="services" onclick="goPage('services')"><span style="font-size:21px">🧩</span><span>සේවා</span><span class="dot2"></span></button>
+<button class="navbtn" data-nav="bookings" onclick="goPage('bookings')"><span style="font-size:21px">📅</span><span>මගේ වෙන් කිරීම්</span><span class="dot2"></span></button>
+</nav>
+</div>
+<script>
+const firebaseConfig={apiKey:"AIzaSyDc5FhBIlolgIQNd6Iabx-4TN3iAuDAXLs",authDomain:"homeyaalu.firebaseapp.com",databaseURL:"https://homeyaalu-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"homeyaalu",storageBucket:"homeyaalu.firebasestorage.app",messagingSenderId:"325910654090",appId:"1:325910654090:web:2c45c57b632fc445555173",measurementId:"G-SYLFX0W483"};
+firebase.initializeApp(firebaseConfig); const db=firebase.database();
+const cats=["ජලනල වැඩ","විදුලි වැඩ","AC / ශීතකරණ","වඩු වැඩ","තීන්ත වැඩ","නිවස පිරිසිදු කිරීම","වහල / ගඩොල්","උපකරණ අලුත්වැඩියා"];
+const catMeta={"ජලනල වැඩ":{i:"💧"},"විදුලි වැඩ":{i:"⚡"},"AC / ශීතකරණ":{i:"❄️"},"වඩු වැඩ":{i:"🔨"},"තීන්ත වැඩ":{i:"🎨"},"නිවස පිරිසිදු කිරීම":{i:"🧹"},"වහල / ගඩොල්":{i:"🏠"},"උපකරණ අලුත්වැඩියා":{i:"🛠️"}};
+let allProviders={}, dynamicServices=[], allReviews=[], adminPhone="", filterCat="සියල්ල", selectedProvider=null, ratings={};
+function getProfile(){try{return JSON.parse(localStorage.getItem('homeyaalu_profile_v1')||'null')}catch(e){return null}}
+function updateMyBookingsHeader(){let p=getProfile(); let ph=document.getElementById('myPhoneDisplay'); if(ph) ph.textContent=p&&p.phone?p.phone:"-"; let nm=document.getElementById('myNameDisplay'); if(nm) nm.textContent=p&&p.name?p.name:"";}
+function applyProfileToForms(){let p=getProfile(); if(!p) return; ['cname','profileName'].forEach(id=>{let el=document.getElementById(id); if(el&&!el.value) el.value=p.name}); ['cphone','profilePhone'].forEach(id=>{let el=document.getElementById(id); if(el&&!el.value) el.value=p.phone}); updateMyBookingsHeader();}
+function openProfilePopup(edit){let p=getProfile(); if(p){document.getElementById('profileName').value=p.name; document.getElementById('profilePhone').value=p.phone;} document.getElementById('profileModal').classList.add('show');}
+function saveProfileFromPopup(){let name=document.getElementById('profileName').value.trim(); let phone=document.getElementById('profilePhone').value.trim(); if(!name||!phone){showMsg("සම්පූර්ණ නම සහ Mobile Number එක දාන්න.");return;} localStorage.setItem('homeyaalu_profile_v1',JSON.stringify({name,phone})); document.getElementById('profileModal').classList.remove('show'); document.getElementById('cname').value=name; document.getElementById('cphone').value=phone; updateMyBookingsHeader(); showMsg("ස්තුතියි "+name+"! ඔබේ තොරතුරු Save වුණා."); loadMy(true);}
+function showMsg(t){let m=document.getElementById('msg');document.getElementById('msgText').textContent=t;m.classList.add('show');setTimeout(()=>m.classList.remove('show'),4200);window.scrollTo({top:0,behavior:'smooth'});}
+function openDrawer(){document.getElementById('drawer').classList.add('open');document.getElementById('overlay').classList.add('show');}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('overlay').classList.remove('show');}
+function goPage(p){closeDrawer();document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));let el=document.getElementById('page-'+p); if(el) el.classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.nav===p));document.querySelectorAll('.ditem').forEach(b=>b.classList.toggle('active',b.dataset.drawer===p));window.scrollTo({top:0,behavior:'smooth'}); if(p==='bookings'){loadMy(true);}}
+function renderCats(){let list=cats.map(c=>`<button class="catbtn ${c===filterCat?'active':''}" onclick="setCat('${c}')"><span class="cat-ic">${catMeta[c].i}</span><span class="lbl">${c}</span></button>`).join(''); list+=`<button class="catbtn ${filterCat==='වෙනත්'?'active':''}" onclick="requestOtherService()"><span class="cat-ic">✨</span><span class="lbl">වෙනත්</span></button>`; document.getElementById('cats').innerHTML=list;}
+function setCat(c){filterCat=c;renderCats();renderProviders();goPage('home');setTimeout(()=>document.getElementById('providers').scrollIntoView({behavior:'smooth'}),80);}
+function allServiceNames(){let names=[...cats]; dynamicServices.forEach(s=>{if(s.name&&!names.includes(s.name)) names.push(s.name)}); return names;}
+function serviceIcon(name){if(catMeta[name]) return catMeta[name].i; let d=dynamicServices.find(s=>s.name===name); if(d&&d.icon) return d.icon; return "🧩";}
+function renderServicesTab(){let names=allServiceNames(); let html=names.map(n=>`<button class="svc-card" onclick="setCat('${n}')"><span class="ic">${serviceIcon(n)}</span><b>${n}</b></button>`).join(''); html+=`<button class="svc-card" onclick="requestOtherService()" style="border-color:var(--cta);background:#fff7ed"><span class="ic">✨</span><b>වෙනත්</b><span style="display:block;font-size:11px;color:var(--muted);margin-top:4px">ඕනෑම සේවාවක් ඉල්ලන්න</span></button>`; document.getElementById('servicesList').innerHTML=html;}
+function renderBookingOptions(){let sel=document.getElementById('cservice'); if(!sel) return; let names=allServiceNames(); sel.innerHTML=names.map(n=>`<option>${n}</option>`).join('')+`<option>වෙනත්</option>`; if(selectedProvider&&selectedProvider.service) sel.value=selectedProvider.service; renderProviderSelect();}
+function renderProviderSelect(){
+let sel=document.getElementById('cprovider'); if(!sel) return;
+let service=document.getElementById('cservice')?document.getElementById('cservice').value:"";
+let list=Object.entries(allProviders).map(([id,p])=>({id,...p}));
+if(service&&service!=="වෙනත්") list=list.filter(p=>p.service===service);
+let cur=sel.value; let html=`<option value="">-- Admin තෝරනවා / සපයන්නෙක් තෝරන්න එපා --</option>`+list.map(p=>`<option value="${p.id}">${p.name} - ${p.service} (${p.area||''})</option>`).join('');
+sel.innerHTML=html;
+if(selectedProvider&&selectedProvider.id&&list.some(p=>p.id===selectedProvider.id)) sel.value=selectedProvider.id; else if(cur&&list.some(p=>p.id===cur)) sel.value=cur; else sel.value="";
+}
+function onServiceChange(){renderProviderSelect(); selectedProvider=null; let pv=document.getElementById('cprovider').value; if(pv) onProviderSelectChange(); else document.getElementById('selectedProviderText').textContent="පළමුව ශිල්පියෙක් තෝරන්න, නැතිනම් සේවාව පමණක් තෝරන්න.";}
+function onProviderSelectChange(){let sel=document.getElementById('cprovider'); let pid=sel.value; if(!pid){selectedProvider=null; document.getElementById('selectedProviderText').textContent="සපයන්නෙක් තෝරා නැහැ - Admin ශිල්පියෙක්ව යොමු කරයි.";return;} let p=allProviders[pid]; if(p){selectedProvider={id:pid,service:p.service,name:p.name}; document.getElementById('selectedProviderText').textContent="ඉල්ලුම් කළ ශිල්පියා: "+p.name+" · "+p.service;}}
+function renderProviders(){
+let list=Object.entries(allProviders).map(([id,p])=>({id,...p}));
+if(filterCat!=="සියල්ල"&&filterCat!=="වෙනත්") list=list.filter(p=>p.service===filterCat);
+let q=(document.getElementById('search').value||'').toLowerCase();
+if(q) list=list.filter(p=>((p.name||'')+(p.service||'')+(p.area||'')).toLowerCase().includes(q));
+document.getElementById('pcount').textContent=list.length+" ක්";
+document.getElementById('providers').innerHTML=list.length?list.map(p=>`<div class="pcard"><div class="phead"><div><b>${p.name||''}</b><div class="svc">${p.service||''}</div></div><span class="verified">✓ තහවුරු කළ</span></div><div class="meta"><span>📍 ${p.area||''}</span><span>🕒 පළපුරුද්ද අවුරුදු ${p.experience||''}</span></div><div class="row-between"><span class="stars">★ ${(p.rating||4.8)}</span></div><button class="btn-cta" onclick="prefill('${p.id}','${(p.service||'').replace(/'/g,"")}','${(p.name||'').replace(/'/g,"")}')">මෙම ශිල්පියා ඉල්ලන්න →</button><p style="font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0">මෙම ශිල්පියාම ඉල්ලුම් කළ හැකිය</p></div>`).join(''):"<div class='empty'>මෙම සේවාවට ශිල්පියෙක් හමු නොවුණි. “වෙනත්” වලින් ඉල්ලන්න.</div>";
+renderBookingOptions();
+}
+function prefill(pid,s,name){selectedProvider={id:pid,service:s,name:name};renderBookingOptions();document.getElementById('cservice').value=s;renderProviderSelect();document.getElementById('cprovider').value=pid;document.getElementById('selectedProviderText').textContent="ඉල්ලුම් කළ ශිල්පියා: "+name+" · "+s;goPage('home');setTimeout(()=>document.querySelector('.card').scrollIntoView({behavior:'smooth'}),80);}
+function requestOtherService(){selectedProvider=null;renderBookingOptions();document.getElementById('cservice').value="වෙනත්";renderProviderSelect();document.getElementById('selectedProviderText').textContent="වෙනත් සේවාව - අවශ්‍ය සේවාව විස්තරයේ ලියන්න.";document.getElementById('cnote').placeholder="අවශ්‍ය සේවාව මොකක්ද? කෙටියෙන් ලියන්න - උදා: වත්ත සුද්ද කිරීම";goPage('home');setTimeout(()=>document.querySelector('.card').scrollIntoView({behavior:'smooth'}),80);}
+function callAdmin(){if(!adminPhone){showMsg("Admin අංකය තවම සකසා නැහැ. Admin App එකෙන් අංකය සකසන්න.");return;} window.location.href="tel:"+adminPhone.replace(/[^+0-9]/g,'');}
+function renderLatestReviews(){
+let approved=allReviews.filter(r=>r.approved===true).sort((a,b)=>b.createdAt-a.createdAt).slice(0,3);
+if(!approved.length){document.getElementById('latestReviews').innerHTML="<div class='empty'>තවම ඇගයීම් නැහැ. සේවාවක් අවසන් වුණාම ඔබේ ඇගයීම මෙතන පේනවා.</div>";return;}
+document.getElementById('latestReviews').innerHTML=approved.map(r=>{let pn=(allProviders[r.providerId]&&allProviders[r.providerId].name)||""; let stars="★".repeat(Number(r.rating||5))+"☆".repeat(5-Number(r.rating||5)); return `<div class="rev-card"><div style="display:flex;justify-content:space-between"><span class="who">${pn?pn+" • ":""}සේවා ඇගයීම</span><span class="stars">${stars}</span></div><p>${r.comment||'හොඳ සේවාවක්!'}</p></div>`}).join('');
+}
+document.getElementById('search').addEventListener('input',renderProviders);
+db.ref('providers').on('value',snap=>{allProviders=snap.val()||{};let el=document.getElementById('conn');el.classList.add('ok');document.getElementById('connText').textContent="Realtime Database ට සම්බන්ධයි ✓";renderProviders();renderLatestReviews();});
+db.ref('services').on('value',snap=>{let v=snap.val()||{}; dynamicServices=Object.entries(v).map(([id,s])=>({id,...s})); renderServicesTab(); renderBookingOptions();});
+db.ref('reviews').on('value',snap=>{let v=snap.val()||{}; allReviews=Object.entries(v).map(([id,r])=>({id,...r})); renderLatestReviews();});
+db.ref('settings/adminPhone').on('value',snap=>{adminPhone=snap.val()||""; let h=adminPhone?("Admin: "+adminPhone):"Admin අංකය තවම සකසා නැහැ"; ['adminPhoneHint','adminPhoneHint2'].forEach(id=>{let e=document.getElementById(id); if(e) e.textContent=h;});});
+function book(){
+let provSel=document.getElementById('cprovider'); let reqId=provSel?provSel.value:""; let reqName=reqId&&allProviders[reqId]?allProviders[reqId].name:(selectedProvider?selectedProvider.name:"");
+let data={customerName:document.getElementById('cname').value.trim(),customerPhone:document.getElementById('cphone').value.trim(),service:document.getElementById('cservice').value,date:document.getElementById('cdate').value,address:document.getElementById('caddr').value.trim(),note:document.getElementById('cnote').value.trim(),status:"ලැබුණා",providerId:"",providerName:"",requestedProviderId:reqId||(selectedProvider?selectedProvider.id:""),requestedProviderName:reqName||"",createdAt:Date.now()};
+if(!data.customerName||!data.customerPhone||!data.date||!data.address){showMsg("කරුණාකර නම, දුරකථන අංකය, දිනය සහ ලිපිනය පුරවන්න.");return;}
+if(data.service==="වෙනත්"&&!data.note){showMsg("“වෙනත්” සේවාවට අවශ්‍ය සේවාව විස්තරයේ ලියන්න.");return;}
+let ref=db.ref('bookings').push(data);document.getElementById('bookMsg').textContent="වෙන් කිරීම ලැබුණා! Booking ID: BK-"+ref.key.slice(-6).toUpperCase()+(reqName?" - "+reqName+" ව ඉල්ලුම් කළා.":" - Admin ඉක්මනින් ශිල්පියෙක්ව යොමු කරයි.");try{localStorage.setItem('homeyaalu_profile_v1',JSON.stringify({name:data.customerName,phone:data.customerPhone}))}catch(e){} updateMyBookingsHeader(); loadMy(true); showMsg("වෙන් කිරීම ලැබුණා! Booking ID: BK-"+ref.key.slice(-6).toUpperCase()); selectedProvider=null; document.getElementById('cprovider').value=""; document.getElementById('selectedProviderText').textContent="පළමුව ශිල්පියෙක් තෝරන්න, නැතිනම් සේවාව පමණක් තෝරන්න.";
+}
+function loadMy(silent){
+updateMyBookingsHeader();
+let _prof=getProfile(); let phone=_prof&&_prof.phone?_prof.phone.trim():""; if(!phone){document.getElementById('mybookings').innerHTML="<div class='empty'>තවම දුරකථන අංකයක් Register වී නැහැ.<br><br><button class='btn-cta' onclick='openProfilePopup(true)'>Register කරන්න</button></div>";return;}
+db.ref('bookings').once('value',snap=>{
+let all=snap.val()||{}; let list=Object.entries(all).map(([id,b])=>({id,...b})).filter(b=>String(b.customerPhone)===phone).sort((a,b)=>b.createdAt-a.createdAt);
+if(!list.length){document.getElementById('mybookings').innerHTML="<div class='empty'>මේ අංකයෙන් වෙන් කිරීම් නැහැ.</div>";return;}
+const steps=["ලැබුණා","ශිල්පියා යොමු කළා","සේවාව සිදුවෙමින් පවතී","අවසන්"];
+document.getElementById('mybookings').innerHTML=list.map(b=>{
+let idx=steps.indexOf(b.status); let r=ratings[b.id]||{rating:5,comment:""};
+let myReview=allReviews.find(x=>String(x.bookingId)===String(b.id));
+let isReviewed=!!myReview;
+let provPhone=b.providerId&&allProviders[b.providerId]?allProviders[b.providerId].phoneAdminOnly:"";
+let callBtn=provPhone?`<a class="call-btn" href="tel:${String(provPhone).replace(/[^+0-9]/g,'')}">📞 ${b.providerName||'ශිල්පියා'}ට Call කරන්න</a>`:"";
+let reqLine=b.requestedProviderName?`<p style="font-size:13px;color:#475569;margin:8px 0 0">ඔබ ඉල්ලුම් කළ ශිල්පියා: <b>${b.requestedProviderName}</b></p>`:"";
+let detailHtml=`<div style="font-size:14px;margin-top:12px;line-height:1.8"><div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">සේවාව</span><b>${b.service}</b></div><div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">දිනය</span><b>${b.date||''}</b></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--muted)">ලිපිනය</span><b style="text-align:right">${b.address||''}</b></div><div style="display:flex;justify-content:space-between;gap:12px"><span style="color:var(--muted)">සටහන</span><b style="text-align:right">${b.note||'-'}</b></div><div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">පාරිභෝගිකයා</span><b>${b.customerName||''}</b></div><div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">දුරකථන</span><b>${b.customerPhone||''}</b></div></div>`;
+if(isReviewed&&b.status==="අවසන්"){
+let stars="★".repeat(Number(myReview.rating||5))+"☆".repeat(5-Number(myReview.rating||5));
+return `<div class="bcard readonly"><div class="btop"><div><small style="color:var(--muted)">වෙන් කිරීම • Read Only</small><div style="font-size:18px;font-weight:900">BK-${b.id.slice(-6).toUpperCase()}</div></div><span class="badge">${b.status} • ඇගයීම යවන ලදී ✓</span></div>${detailHtml}${b.providerName?`<p style="background:#f8fafc;padding:12px;border-radius:14px;font-size:14px"><b>යොමු කළ ශිල්පියා:</b> ${b.providerName}</p>`:`<p style="background:#f8fafc;padding:12px;border-radius:14px;font-size:14px">ශිල්පියෙක් යොමු කර නැහැ</p>`}${reqLine}<div style="background:#fffbeb;border:1px solid #fde68a;padding:12px;border-radius:14px;margin-top:12px"><b>ඔබේ ඇගයීම</b><div class="stars" style="font-size:18px;margin-top:4px">${stars} (${myReview.rating})</div><p style="font-size:14px;color:#475569;margin:6px 0 0">${myReview.comment||''}</p></div><div class="timeline"><small style="font-weight:900;color:var(--muted)">වෙන් කිරීමේ ගමන</small>${steps.map((s,i)=>`<div class="tline ${i<=idx?'done':'muted'}"><span>${i<=idx?'✅':'○'}</span><span>${s}</span></div>`).join('')}</div></div>`;
+}
+let reviewForm = b.status==="අවසන්" ? `<div class="review-box"><b>සේවාව ඇගයීම</b><div class="stars-btn">${[1,2,3,4,5].map(n=>`<button onclick="setRating('${b.id}',${n})" class="${n<=r.rating?'on':''}">★</button>`).join('')}</div><textarea id="rev-${b.id}" rows="2" placeholder="සේවාව ගැන අදහසක් ලියන්න">${r.comment}</textarea><button class="btn-cta" style="margin-top:10px" onclick="sendReview('${b.id}','${b.providerId||''}')">ඇගයීම යවන්න</button></div>` : "";
+return `<div class="bcard"><div class="btop"><div><small style="color:var(--muted)">වෙන් කිරීම</small><div style="font-size:18px;font-weight:900">BK-${b.id.slice(-6).toUpperCase()}</div></div><span class="badge">${b.status}</span></div>${detailHtml}${b.providerName?`<p style="background:#f8fafc;padding:12px;border-radius:14px;font-size:14px"><b>යොමු කළ ශිල්පියා:</b> ${b.providerName}</p>`:`<p style="background:#f8fafc;padding:12px;border-radius:14px;font-size:14px">තවම ශිල්පියෙක් යොමු කර නැහැ - Admin යොමු කරයි</p>`}${reqLine}${callBtn}<div class="timeline"><small style="font-weight:900;color:var(--muted)">වෙන් කිරීමේ ගමන</small>${steps.map((s,i)=>`<div class="tline ${i<=idx?'done':'muted'}"><span>${i<=idx?'✅':'○'}</span><span>${s}</span></div>`).join('')}</div>${reviewForm}</div>`;
+}).join('');
+});
+}
+function setRating(id,n){ratings[id]={...(ratings[id]||{rating:5,comment:""}),rating:n};loadMy(true);}
+function sendReview(bid,pid){let comment=document.getElementById('rev-'+bid).value; let rating=(ratings[bid]||{rating:5}).rating; let newRev={bookingId:bid,providerId:pid,rating:Number(rating),comment,approved:false,createdAt:Date.now()}; db.ref('reviews').push(newRev); allReviews.push({id:'local-'+bid,...newRev}); showMsg("ඇගයීම ලැබුණා, ස්තුතියි! මෙය දැන් Read Only වුණා."); setTimeout(()=>loadMy(true),300);}
+renderCats(); renderServicesTab(); renderProviders(); renderLatestReviews();
+let _p=getProfile(); if(_p){applyProfileToForms(); updateMyBookingsHeader(); loadMy(true);} else {updateMyBookingsHeader(); setTimeout(()=>openProfilePopup(false),600);}
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
